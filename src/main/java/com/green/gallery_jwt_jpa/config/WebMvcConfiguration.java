@@ -32,24 +32,27 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
                 .addResourceLocations("classpath:/static/")
                 .resourceChain(true)
                 .addResolver(new PathResourceResolver() {
-                  @Override
-                  protected Resource getResource(String resourcePath, Resource location) throws IOException {
-                      Resource resource = location.createRelative(resourcePath);
+                    @Override
+                    protected Resource getResource(String resourcePath, Resource location) throws IOException {
+                        Resource resource = location.createRelative(resourcePath);
 
-                      if(resource.exists() && resource.isReadable()) {
-                          return resource;
-                      }
+                        if(resource.exists() && resource.isReadable()) {
+                            return resource;
+                        }
 
-                      return new ClassPathResource("/static/index.html");
-                  }
+                        return new ClassPathResource("/static/index.html");
+                    }
                 });
     }
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("*")
-                .allowedMethods("*");
+//                .allowedOrigins("*")
+                .allowedOriginPatterns("*")
+                .allowedMethods("*")
+                .allowCredentials(true);
+
     }
 
 }
